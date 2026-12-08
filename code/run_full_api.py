@@ -1,5 +1,3 @@
-# Provider-agnostic full run (Mistral / Cerebras / Groq). Resumable; frozen scorer applied at the end.
-# Colab: set the settings in a cell, then  %run -i run_full_api.py
 import pandas as pd, numpy as np, requests, time, re, importlib, os
 STEP2 = globals().get('STEP2', 'step2_llm_faithfulness')
 m = importlib.import_module(STEP2)
