@@ -1,17 +1,9 @@
-"""
-Step 2: ask a local LLM (Ollama) to explain each SHAP-explained transaction, then score the explanations.
-Needs: shap_top5_test_sample.csv (from step 1), Ollama running, and:  pip install requests pandas numpy
-Run:  python step2_llm_faithfulness.py            (full run, 2 conditions x 500 transactions)
-      python step2_llm_faithfulness.py --n 20     (quick test on 20 transactions first!)
-Outputs: llm_explanations.csv (raw texts + scores), summary printed at the end.
-"""
 import re, sys, json, argparse, requests, pandas as pd, numpy as np
 
 OLLAMA_URL = 'http://localhost:11434/api/generate'
 MODEL = 'gpt-oss:20b-cloud'       # change to another local model, e.g. 'llama3.1:8b', to compare models
 TOP_K = 5
 
-# ---------------- prompts ----------------
 def build_prompt(row, with_shap):
     lines = []
     for k in range(1, TOP_K + 1):
@@ -36,7 +28,6 @@ def ask_llm(prompt):
     r.raise_for_status()
     return r.json()['response']
 
-# ---------------- scoring ----------------
 FRAUD_CUES = ['toward fraud', 'towards fraud', 'increase', 'raises', 'raised', 'higher risk', 'suspicious',
               'indicative of fraud', 'contributes to fraud', 'elevat', 'heightens', 'pushes toward fraud', 'risk factor']
 LEGIT_CUES = ['toward legit', 'towards legit', 'decrease', 'lowers', 'lowered', 'reduces', 'reduced', 'lower risk',
@@ -95,7 +86,6 @@ def score(row, text):
             'n_unprovided_features': len(extra_feats), 'unprovided_features': ';'.join(extra_feats),
             'n_untraceable_numbers': len(bad_nums), 'untraceable_numbers': ';'.join(map(str, bad_nums[:10]))}
 
-# ---------------- main ----------------
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=None); a = ap.parse_args()
     df = pd.read_csv('shap_top5_test_sample.csv')
