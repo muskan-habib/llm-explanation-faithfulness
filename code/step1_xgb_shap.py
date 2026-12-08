@@ -1,11 +1,3 @@
-"""
-Step 1: rebuild the fraud model (XGBoost + SHAP) on IEEE-CIS with a time-based split.
-Run on your computer:  pip install xgboost shap scikit-learn pandas numpy
-Put train_transaction.csv and train_identity.csv in the same folder, then:  python step1_xgb_shap.py
-Outputs: metrics printed, model_xgb.json, shap_top5_test_sample.csv (input for the LLM-faithfulness step).
-NOTE: written and syntax-checked, but xgboost/shap could not be installed where it was drafted, so run it
-and send back any error text.
-"""
 import pandas as pd, numpy as np, shap, xgboost as xgb, json
 from sklearn.metrics import (roc_auc_score, average_precision_score,
                              precision_recall_fscore_support)
