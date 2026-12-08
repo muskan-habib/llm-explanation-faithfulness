@@ -1,14 +1,7 @@
-"""
-Step 2: ask a local LLM (Ollama) to explain each SHAP-explained transaction, then score the explanations.
-Needs: shap_top5_test_sample.csv (from step 1), Ollama running, and:  pip install requests pandas numpy
-Run:  python step2_llm_faithfulness.py            (full run, 2 conditions x 500 transactions)
-      python step2_llm_faithfulness.py --n 20     (quick test on 20 transactions first!)
-Outputs: llm_explanations.csv (raw texts + scores), summary printed at the end.
-"""
 import re, sys, json, argparse, requests, pandas as pd, numpy as np
 
 OLLAMA_URL = 'http://localhost:11434/api/generate'
-MODEL = 'gpt-oss:20b-cloud'       # change to another local model, e.g. 'llama3.1:8b', to compare models
+MODEL = 'gpt-oss:20b-cloud'      
 TOP_K = 5
 
 # ---------------- prompts ----------------
