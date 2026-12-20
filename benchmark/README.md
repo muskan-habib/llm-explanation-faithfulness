@@ -47,7 +47,7 @@ python evaluate.py --shap shap_top5_test_sample.csv --explanations explanations_
 `python annotate.py make ...` writes blind sheets (one per annotator, different item order) and a private key; `python annotate.py agree ...` reports pairwise Cohen's and Fleiss' kappa and compares the scorer with the majority label. Do not publish `key.csv` before labelling is finished.
 
 ## Data note
-The SHAP file (`shap_top5_test_sample.csv`: top-5 feature names, values and SHAP values for 500 IEEE-CIS test transactions) is not redistributed because of the competition's data terms. Create it yourself: download the IEEE-CIS Fraud Detection data from Kaggle, run `step1_xgb_shap.py` (in the repository's `code` folder, with the Kaggle `train_transaction.csv` and `train_identity.csv` files next to it; `N_EXPLAIN` sets the number of transactions), then copy the `shap_top5_test_sample.csv` it writes into this folder.
+The SHAP file (`shap_top5_test_sample.csv`: top-5 feature names, values and SHAP values for 500 IEEE-CIS test transactions) is not redistributed because of the competition's data terms. Create it yourself: download the IEEE-CIS Fraud Detection data from Kaggle (kaggle.com/c/ieee-fraud-detection, Data tab), run `step1_xgb_shap.py` (in the repository's `code` folder, with the Kaggle `train_transaction.csv` and `train_identity.csv` files next to it; `N_EXPLAIN` sets the number of transactions), then copy the `shap_top5_test_sample.csv` it writes into this folder.
 
 ## Known limitations
 Single dataset family (IEEE-CIS; ULB only in the paper), small default sample, rule-based scorer with known errors (validated on 50 explanations by one independent annotator in the paper), regex proxy for the C2 SHAP-claim rate, English prompts only.
