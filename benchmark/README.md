@@ -21,7 +21,9 @@ Optional prompt variants: section heading `shap` ("SHAP Interpretation", the pap
 A second, independent reader (`extract.py`, an LLM that never sees values or signs) and a human annotation protocol (`annotate.py`) are provided to check the scorer itself.
 `scorer.py` reproduces the 1,200 scores in the paper's released `scored_ieee_v1.csv` exactly.
 
-## Quick start (no model needed)
+## Quick start
+First create shap_top5_test_sample.csv as described under "Data note" below.
+
 ```
 pip install -r requirements.txt
 python generate.py --shap shap_top5_test_sample.csv --ids sample_ids_100.csv --provider mock --tag mock --n 20 --out /tmp/test.csv
